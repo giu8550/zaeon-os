@@ -37,6 +37,10 @@
 
 **Fontes:** **Playfair Display** nos títulos e destaques, **Poppins** nos textos e botões.
 
+**Logo:** **duas** camadas empilhadas (um losango inteiro e, embaixo, um "V" aberto), em areia. É desenhado em SVG. Significado: o conhecimento é construído camada por camada.
+
+**Favicon (obrigatório):** o mesmo logo em areia sobre um quadrado petróleo de cantos arredondados. Arquivos: `favicon.svg` (principal), `favicon-32.png` (reserva) e `apple-touch-icon.png` (180 px, tela inicial do iPhone). Modelo pronto em `elora/demos/site-completo/`.
+
 ## 4. Problemas do protótipo a corrigir durante o código
 
 1. **O texto se contradiz.** À esquerda está "Bem-vindo(a) de volta" (para quem já tem conta) e à direita "Crie sua conta" (para quem não tem). Sugestão: usar uma saudação neutra na tela de cadastro e deixar o "de volta" só na tela de login.
