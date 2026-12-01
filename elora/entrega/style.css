@@ -1,0 +1,445 @@
+/* =========================================================
+   ÉLORA — Login e cadastro
+   Somente HTML e CSS, sem JavaScript.
+   ========================================================= */
+
+
+/* ---------- 1. VARIÁVEIS: cores e fontes do protótipo ---------- */
+:root {
+    --cor-petroleo: #0F3D46;
+    --cor-petroleo-claro: #2E6F73;
+    --cor-areia: #D9C6A5;
+    --cor-creme: #F7F4EF;
+    --cor-texto: #1E293B;
+
+    --fonte-titulo: "Playfair Display", Georgia, serif;
+    --fonte-texto: "Poppins", Arial, sans-serif;
+
+    --transicao: 0.25s ease;
+}
+
+
+/* ---------- 2. RESET ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;   /* width passa a incluir padding e borda */
+    margin: 0;
+}
+
+body {
+    font-family: var(--fonte-texto);
+    color: var(--cor-texto);
+    background-color: var(--cor-creme);
+}
+
+
+/* ---------- 3. LAYOUT: duas colunas ocupando a tela toda ---------- */
+.container {
+    display: grid;
+    grid-template-columns: 49% 1fr;
+    min-height: 100vh;
+}
+
+
+/* ---------- 4. COLUNA ESQUERDA ---------- */
+.blocoBemVindo {
+    position: relative;       /* referência para posicionar a foto */
+    display: flex;
+    flex-direction: column;
+    padding: 44px 46px 36px;
+    color: #fff;
+    background-color: var(--cor-petroleo);
+    overflow: hidden;
+}
+
+/* Todo o texto fica por cima da foto */
+.blocoBemVindo > *:not(.foto) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo svg {
+    width: 44px;
+    color: var(--cor-areia);  /* o SVG usa currentColor, então herda esta cor */
+}
+
+.logo__texto {
+    padding-left: 18px;
+    border-left: 1px solid rgb(217 198 165 / 0.6);
+}
+
+.logo__nome {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+}
+
+.logo__sub {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    opacity: 0.85;
+}
+
+/* Sobretítulo com linha decorativa antes do texto */
+.sobretitulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 42px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    color: var(--cor-areia);
+}
+
+.sobretitulo::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background-color: currentColor;
+}
+
+.tituloBemVindo {
+    margin-top: 18px;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 62px;
+    line-height: 1.08;
+}
+
+.tituloBemVindo em {
+    font-weight: 500;
+    color: var(--cor-areia);
+}
+
+.textoBemVindo {
+    max-width: 300px;
+    margin-top: 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+
+.botaoEntrar {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    align-self: flex-start;   /* o botão não estica na largura da coluna */
+    margin-top: 30px;
+    padding: 12px 26px;
+    border: 1.5px solid var(--cor-areia);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color var(--transicao), color var(--transicao);
+}
+
+.botaoEntrar:hover {
+    background-color: var(--cor-areia);
+    color: var(--cor-petroleo);
+}
+
+.rodapeBemVindo {
+    margin-top: auto;         /* empurra a frase para o fim da coluna */
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--cor-areia);
+}
+
+/* Foto: elemento próprio preso ao canto inferior direito.
+   Os gradientes fazem parte da foto, então as bordas dela
+   se dissolvem no petróleo em qualquer tamanho de tela. */
+.foto {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 72%;
+    aspect-ratio: 354 / 420;  /* proporção da imagem */
+    container-type: size;     /* permite usar a unidade cqh no vapor */
+    background-image:
+        linear-gradient(90deg, var(--cor-petroleo) 0%, rgb(15 61 70 / 0.6) 18%, transparent 55%),
+        linear-gradient(180deg, var(--cor-petroleo) 0%, rgb(15 61 70 / 0.4) 18%, transparent 45%),
+        linear-gradient(0deg, rgb(15 61 70 / 0.5) 0%, transparent 25%),
+        url("img/fundo.jpg");
+    background-size: cover;
+}
+
+
+/* ---------- 5. COLUNA DIREITA E CARTÃO ---------- */
+.blocoFormulario {
+    display: grid;
+    place-items: center;      /* centraliza o cartão nos dois eixos */
+    padding: 32px;
+    background:
+        radial-gradient(circle at 100% 0%, #efe3cf, transparent 55%),
+        var(--cor-creme);
+}
+
+.cartao {
+    width: 100%;
+    max-width: 488px;
+    padding: 30px 40px 26px;
+    background-color: #fbf9f5;
+    border: 1px solid #ebe3d6;
+    border-radius: 26px;
+    box-shadow: 0 30px 60px -30px rgb(15 61 70 / 0.25);
+    animation: surgir 0.6s ease-out;
+}
+
+.cartao__sobre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+}
+
+.cartao__sobre::before,
+.cartao__sobre::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background-color: var(--cor-areia);
+}
+
+.cartao__titulo {
+    margin-top: 6px;
+    text-align: center;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.2;
+    color: var(--cor-petroleo);
+}
+
+.cartao__sub {
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+
+.cartao__troca {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13.5px;
+}
+
+.cartao__troca a,
+.esqueciSenha {
+    color: var(--cor-petroleo);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.esqueciSenha {
+    align-self: flex-end;
+    margin-top: -4px;
+    font-size: 12.5px;
+}
+
+.cartao__nota {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #64707d;
+}
+
+
+/* ---------- 6. TROCA ENTRE CADASTRO E LOGIN (sem JavaScript) ----------
+   :target seleciona o elemento cujo id está no fim do endereço.
+   Clicar em <a href="#login"> deixa o endereço com #login,
+   e o painel com id="login" passa a aparecer. */
+.painel {
+    display: none;
+}
+
+.painel:target {
+    display: block;
+    animation: surgir 0.4s ease-out;
+}
+
+/* Sem nada depois do # no endereço, o cadastro aparece por padrão */
+.cartao:not(:has(.painel:target)) .painelCadastro {
+    display: block;
+}
+
+
+/* ---------- 7. FORMULÁRIO ---------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo__caixa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px;
+    background-color: #fff;
+    border: 1px solid #cfd6d8;
+    border-radius: 12px;
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+/* :focus-within = a caixa reage quando o input DENTRO dela recebe foco */
+.campo__caixa:focus-within {
+    border-color: var(--cor-petroleo-claro);
+    box-shadow: 0 0 0 4px rgb(46 111 115 / 0.15);
+}
+
+.campo__caixa svg {
+    flex: none;
+    width: 17px;
+    color: var(--cor-texto);
+}
+
+.campo input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: var(--cor-texto);
+    outline: none;            /* o foco aparece na caixa inteira (acima) */
+}
+
+.campo input::placeholder {
+    color: #64707d;
+}
+
+.botaoPrincipal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    height: 48px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--cor-petroleo);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -10px rgb(15 61 70 / 0.6);
+    transition: background-color var(--transicao);
+}
+
+.botaoPrincipal:hover {
+    background-color: var(--cor-petroleo-claro);
+}
+
+/* Foco por teclado bem visível em links e botões */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cor-areia);
+    outline-offset: 3px;
+}
+
+.cartao a:focus-visible,
+.cartao button:focus-visible {
+    outline-color: var(--cor-petroleo);
+}
+
+
+/* ---------- 8. ANIMAÇÕES ---------- */
+
+/* Cartão e painéis surgem subindo levemente */
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* A seta dos botões anda para a direita ao passar o mouse */
+.seta {
+    transition: transform var(--transicao);
+}
+
+.botaoEntrar:hover .seta,
+.botaoPrincipal:hover .seta {
+    transform: translateX(5px);
+}
+
+/* Vapor da xícara: posição em % da foto, então acompanha a xícara.
+   cqh = 1% da altura da foto, então o vapor cresce junto com ela. */
+.vapor {
+    position: absolute;
+    left: 26%;
+    top: 54.5%;
+}
+
+.vapor span {
+    position: absolute;
+    left: -2.2cqh;
+    bottom: 0;
+    width: 4.5cqh;
+    height: 17cqh;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+                rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22) 45%, transparent 70%);
+    filter: blur(3px);
+    opacity: 0;
+    animation: subir 4.5s ease-out infinite;
+}
+
+/* Cada fio começa em um momento diferente, para parecer vapor de verdade */
+.vapor span:nth-child(2) { animation-delay: 1.5s; left: -0.6cqh; }
+.vapor span:nth-child(3) { animation-delay: 3s;   left: -3.8cqh; }
+
+@keyframes subir {
+    0%   { opacity: 0;    transform: translateY(0)      translateX(0)      scaleX(0.6); }
+    25%  { opacity: 0.85; }
+    50%  {                transform: translateY(-12cqh) translateX(1.5cqh) scaleX(1.1); }
+    100% { opacity: 0;    transform: translateY(-26cqh) translateX(-1cqh)  scaleX(1.8); }
+}
+
+/* Acessibilidade: sem animações para quem pediu menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ---------- 9. CELULAR ---------- */
+@media (max-width: 760px) {
+    .container { grid-template-columns: 1fr; }
+
+    .blocoBemVindo { min-height: 480px; padding: 26px 22px 30px; }
+    .logo svg { width: 34px; }
+    .logo__nome { font-size: 19px; }
+    .sobretitulo { margin-top: 30px; }
+    .tituloBemVindo { font-size: 42px; }
+    .textoBemVindo { max-width: 56%; font-size: 13.5px; }
+    .botaoEntrar { margin-top: 22px; }
+    .rodapeBemVindo { display: none; }
+    .foto { height: 62%; right: -14%; }
+
+    .blocoFormulario { padding: 24px 16px 32px; }
+    .cartao { padding: 26px 20px 22px; border-radius: 22px; }
+    .cartao__titulo { font-size: 32px; }
+}
