@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Élora | Plataforma de estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cor-petroleo: #0F3D46;
+  --cor-petroleo-claro: #2E6F73;
+  --cor-areia: #D9C6A5;
+  --cor-creme: #F7F4EF;
+  --cor-texto: #1E293B;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --fonte-texto: "Poppins", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+body { font-family: var(--fonte-texto); color: var(--cor-texto); background: var(--cor-creme); }
+
+.container { display: grid; grid-template-columns: 49% 1fr; min-height: 100vh; }
+
+/* ---------- Coluna esquerda ---------- */
+.blocoBemVindo {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 44px 46px 36px;
+  color: #fff;
+  background-color: var(--cor-petroleo);
+  overflow: hidden;
+}
+/* Todo o conteúdo de texto fica por cima da foto */
+.blocoBemVindo > *:not(.foto) { position: relative; z-index: 1; }
+
+/* A foto é um elemento próprio, preso ao canto inferior direito.
+   Os gradientes fazem parte da própria foto: as bordas dela
+   se dissolvem no petróleo, em qualquer tamanho de tela. */
+.foto {
+  position: absolute;
+  right: 0; bottom: 0;
+  height: 72%;
+  aspect-ratio: 354 / 420;            /* proporção da imagem */
+  background-image:
+    linear-gradient(90deg, var(--cor-petroleo) 0%, rgb(15 61 70 / 0.6) 18%, transparent 55%),
+    linear-gradient(180deg, var(--cor-petroleo) 0%, rgb(15 61 70 / 0.4) 18%, transparent 45%),
+    linear-gradient(0deg, rgb(15 61 70 / 0.5) 0%, transparent 25%),
+    url("fundo.jpg");
+  background-size: cover;
+}
+
+.logo { display: flex; align-items: center; gap: 18px; }
+.logo svg { width: 44px; color: var(--cor-areia); }
+.logo__texto { border-left: 1px solid rgb(217 198 165 / 0.6); padding-left: 18px; }
+.logo__nome { font-size: 24px; font-weight: 500; letter-spacing: 0.32em; }
+.logo__sub { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; opacity: 0.85; }
+
+.sobretitulo {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 42px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.24em;
+  color: var(--cor-areia);
+}
+.sobretitulo::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+
+.tituloBemVindo {
+  margin-top: 18px;
+  font-family: var(--fonte-titulo); font-weight: 700;
+  font-size: 62px; line-height: 1.08;
+}
+.tituloBemVindo em { font-weight: 500; color: var(--cor-areia); }
+
+.textoBemVindo { margin-top: 18px; max-width: 300px; font-size: 14.5px; line-height: 1.65; }
+
+.botaoEntrar {
+  display: inline-flex; align-items: center; gap: 18px;
+  align-self: flex-start;
+  margin-top: 30px; padding: 12px 26px;
+  border: 1.5px solid var(--cor-areia); border-radius: 999px;
+  color: #fff; font-weight: 600; font-size: 15px; text-decoration: none;
+}
+
+.rodapeBemVindo { margin-top: auto; font-size: 12px; font-weight: 500; color: var(--cor-areia); letter-spacing: 0.03em; }
+
+/* Vapor (etapa 7): posição em % DA FOTO, então acompanha a xícara */
+.vapor { position: absolute; left: 26%; top: 54.5%; }
+.vapor span {
+  position: absolute; left: -2.2cqh; bottom: 0;
+  width: 4.5cqh; height: 17cqh;          /* tamanho proporcional à altura da foto */
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22) 45%, transparent 70%);
+  filter: blur(3px); opacity: 0;
+  animation: subir 4.5s ease-out infinite;
+}
+.foto { container-type: size; }          /* permite usar cqh (% da altura da foto) */
+.vapor span:nth-child(2) { animation-delay: 1.5s; left: -0.6cqh; }
+.vapor span:nth-child(3) { animation-delay: 3s;   left: -3.8cqh; }
+@keyframes subir {
+  0%   { opacity: 0;   transform: translateY(0)      translateX(0)     scaleX(0.6); }
+  25%  { opacity: 0.85; }
+  50%  {               transform: translateY(-12cqh) translateX(1.5cqh) scaleX(1.1); }
+  100% { opacity: 0;   transform: translateY(-26cqh) translateX(-1cqh)  scaleX(1.8); }
+}
+@media (prefers-reduced-motion: reduce) { .vapor span { animation: none; } }
+
+/* ---------- Coluna direita ---------- */
+.blocoCadastro {
+  display: grid; place-items: center; padding: 32px;
+  background: radial-gradient(circle at 100% 0%, #efe3cf, transparent 55%), var(--cor-creme);
+}
+.cartao {
+  width: 100%; max-width: 488px;
+  padding: 30px 40px 26px;
+  background: #fbf9f5;
+  border: 1px solid #ebe3d6; border-radius: 26px;
+  box-shadow: 0 30px 60px -30px rgb(15 61 70 / 0.25);
+}
+.cartao__sobre {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.26em;
+}
+.cartao__sobre::before, .cartao__sobre::after { content: ""; width: 32px; height: 1px; background: var(--cor-areia); }
+.tituloCadastro {
+  margin-top: 6px; text-align: center;
+  font-family: var(--fonte-titulo); font-weight: 700; font-size: 44px;
+  color: var(--cor-petroleo);
+}
+.cartao__sub { text-align: center; font-size: 14px; color: #475569; }
+
+form { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+.campo label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+.campo__caixa {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 16px; height: 44px;
+  background: #fff; border: 1px solid #cfd6d8; border-radius: 12px;
+}
+.campo__caixa svg { width: 17px; color: var(--cor-texto); flex: none; }
+.campo input { flex: 1; border: 0; background: none; font: inherit; font-size: 14px; outline: none; }
+.campo input::placeholder { color: #64707d; }
+
+.botaoCadastrar {
+  margin-top: 4px; height: 48px;
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  border: 0; border-radius: 999px;
+  background: var(--cor-petroleo); color: #fff;
+  font: inherit; font-weight: 600; font-size: 15px;
+  box-shadow: 0 10px 20px -10px rgb(15 61 70 / 0.6);
+}
+.cartao__troca { margin-top: 16px; text-align: center; font-size: 13.5px; }
+.cartao__troca a { color: var(--cor-petroleo); font-weight: 600; text-underline-offset: 3px; }
+.cartao__nota { margin-top: 10px; text-align: center; font-size: 10.5px; color: #64707d; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .container { grid-template-columns: 1fr; }
+  .blocoBemVindo { padding: 26px 22px 30px; min-height: 480px; }
+  .logo svg { width: 34px; }
+  .logo__nome { font-size: 19px; }
+  .sobretitulo { margin-top: 30px; }
+  .tituloBemVindo { font-size: 42px; }
+  .textoBemVindo { max-width: 56%; font-size: 13.5px; }
+  .botaoEntrar { margin-top: 22px; }
+  .rodapeBemVindo { display: none; }
+  .foto { height: 62%; right: -14%; }
+  .blocoCadastro { padding: 24px 16px 32px; }
+  .cartao { padding: 26px 20px 22px; border-radius: 22px; }
+  .tituloCadastro { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<main class="container">
+
+  <section class="blocoBemVindo">
+    <div class="logo">
+      <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 4 L42 14 L24 24 L6 14 Z"/><path d="M6 21 L24 31 L42 21"/><path d="M6 27 L24 37 L42 27"/>
+      </svg>
+      <div class="logo__texto">
+        <p class="logo__nome">ÉLORA</p>
+        <p class="logo__sub">PLATAFORMA DE ESTUDOS</p>
+      </div>
+    </div>
+
+    <p class="sobretitulo">É BOM TER VOCÊ AQUI</p>
+    <h1 class="tituloBemVindo">Seu futuro<br>começa<br><em>agora.</em></h1>
+    <p class="textoBemVindo">Aprenda, pratique e evolua no seu próprio ritmo, em um ambiente feito para o seu desenvolvimento.</p>
+    <a href="#login" class="botaoEntrar">Entrar <span aria-hidden="true">⟶</span></a>
+
+    <p class="rodapeBemVindo">Um novo capítulo, no seu ritmo.</p>
+
+    <div class="foto" aria-hidden="true">
+      <div class="vapor"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="blocoCadastro">
+    <div class="cartao">
+      <p class="cartao__sobre">SEU NOVO COMEÇO</p>
+      <h2 class="tituloCadastro">Crie sua conta</h2>
+      <p class="cartao__sub">Preencha seus dados para começar.</p>
+
+      <form action="#" method="post">
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <div class="campo__caixa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <input id="nome" type="text" placeholder="Seu nome completo" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <div class="campo__caixa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <input id="email" type="email" placeholder="seuemail@exemplo.com" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <div class="campo__caixa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <input id="senha" type="password" placeholder="Digite sua senha" required>
+          </div>
+        </div>
+        <button type="submit" class="botaoCadastrar">Cadastrar <span aria-hidden="true">⟶</span></button>
+      </form>
+
+      <p class="cartao__troca">Já tem uma conta? <a href="#login">Entrar</a></p>
+      <p class="cartao__nota">Protótipo acadêmico · autenticação não implementada.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
